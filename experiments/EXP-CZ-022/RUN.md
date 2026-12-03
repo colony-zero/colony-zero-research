@@ -63,8 +63,9 @@ exactly. For L3 the second program used a stricter rule (every step must be righ
 per seed. The report's rule grades the final answer, and a later step such as "remove duplicates" can erase an earlier
 slip. The arm choice is the same under both rules.
 
-One note: the reference arm's two evaluation runs shared the machine with a scheduled test suite, so their timings
-are inflated. The fork does not use them.
+One note: the reference arm's two evaluation runs overlapped a scheduled test job. The tests ran on another machine
+and only a small dispatcher ran on this one, so any effect on those timings is probably small. The fork does not use
+them.
 
 ## What this cannot tell you
 
