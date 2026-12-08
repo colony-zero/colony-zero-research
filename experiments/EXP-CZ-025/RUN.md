@@ -101,7 +101,7 @@ an earlier experiment.
   the test on purpose, and a near miss under that rule is still a miss. Picking seed 2 now, because it scored best on
   the test, would be selecting on the test set.
 - It is public-data evidence, not a sealed result. The sealed gap is a projection from EXP-CZ-023's cells.
-- Why replies stay long. The self-taught replies are about three times longer than R's and cost about twice the time
-  per task. The cost lead still holds.
+- Why replies stay long. The self-taught replies are about three times longer than R's and take about two and a half
+  times the time per task. The cost lead still holds.
 - Training cost is reported separately and is outside the per-task cost bound. The energy counter covers the processor
   package, not wall power.
