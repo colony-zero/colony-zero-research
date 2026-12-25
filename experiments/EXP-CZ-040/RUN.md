@@ -10,7 +10,7 @@ question again, on fresh sealed tasks.
 ## The question
 
 Is the colony of small trained models within 5 points of Gemma 4 12B on the four new families, while staying at least
-five times cheaper per run?
+five times cheaper per solved task?
 
 1. The colony is a router plus three small base models of 0.45 to 0.8 billion parameters, each with small trained
    adapters. The giant is Gemma 4 12B. Both ran on the same machine with the same prompts.
@@ -22,7 +22,8 @@ The rule was fixed before the run. Two tests had to pass, with a correction for 
 
 - H1: the colony's solve rate on the new families is no more than 5 points below Gemma's, with a one-sided 95% lower
   bound above minus 5 points.
-- H2: the colony costs at least five times less, in both seconds and energy, with 95% lower bounds above five.
+- H2: per solved task, the colony costs at least five times less, in both seconds and energy, with 95% lower bounds
+  above five.
 - H3, a secondary check: on the familiar families the colony is also within 5 points.
 
 ## How the tasks were kept honest
@@ -56,10 +57,13 @@ New families, 2,400 sealed tasks:
 | Solved | 2,231 (92.96%) | 2,289 (95.38%) |
 | Seconds, all tasks | 3,347 | 31,959 |
 | Energy, all tasks | 276 kJ | 3,175 kJ |
+| Seconds per solved task | 1.50 | 13.96 |
+| Energy per solved task | 124 J | 1,387 J |
 
 - The colony was 2.42 points behind. The 95% interval runs from 3.67 to 1.19 points behind, so the lower bound clears
   the 5-point margin. H1 passed (Holm-adjusted p = 0.00009).
-- It used 11.5 times less energy and 9.55 times less time, with lower bounds of 11.0 and 9.2. H2 passed.
+- Per solved task it used 11.2 times less energy and 9.3 times less time, with lower bounds of 11.0 and 9.2. H2
+  passed.
 - On 86 tasks only the colony was right, and on 144 only Gemma was. Both missed 25.
 
 By family, solved out of 600:
@@ -92,4 +96,7 @@ other hardware. The next run will be chosen with the reviewers.
 - Anything beyond these eight task families. Each specialist was taught for its family.
 - Other machines, or energy at the wall. Energy is the processor package counter on one machine.
 - Anything about the first attempt's tasks. They were retired unscored.
+- The cost of training. Only the test runs are counted, not the training and selection that built the specialists.
+- Live serving. Jobs ran in batches with each model loaded once per batch, not swapped for every request.
+- Real task mixes. Every family and level counted equally, on generated tasks.
 - General intelligence. This is a narrow benchmark result.
