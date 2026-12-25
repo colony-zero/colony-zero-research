@@ -35,6 +35,8 @@ The rule was fixed before the run. Two tests had to pass, with a correction for 
 - The answers from the first window were timestamped before the second window started. All answers were timestamped
   before scoring.
 - Two separate scoring programs graded the answers, and they agreed exactly.
+- The four timestamped records and their Bitcoin proofs are public in ../../commitments/EXP-CZ-040. Each proof can
+  be checked with OpenTimestamps (Bitcoin blocks 981,347, 981,356, 981,465 and 981,528).
 
 ## What happened
 
