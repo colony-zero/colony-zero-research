@@ -42,8 +42,10 @@ All three parts of the rule passed, so the verdict is GO. The primary set had 1,
 What it means in practice:
 
 - Setting aside the colony's least sure 15% of answers within each kind of task removes about 29% to 34% of its
-  mistakes, compared with setting aside 15% at random. The error rate on the answers it keeps falls from 4.2% to about
-  2.8% to 2.9%.
+  mistakes, compared with setting aside 15% at random. This is measured over all 1,920 answers outside the JSON quirk,
+  including kinds of task with no errors, where the error rate is 4.2%. On the answers it keeps, that falls to about 2.8%
+  to 2.9%. (The 1,300-answer set above keeps only the kinds of task that had at least one error, so its error rate is
+  higher, 6.2%.)
 - Asking the same question three times and checking that the answers agree works better (AUROC 0.82). But it costs three
   times as much to run.
 - Recording the word probabilities made answering about 17% slower.
