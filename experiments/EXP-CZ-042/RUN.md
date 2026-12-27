@@ -69,9 +69,10 @@ Every gate also passed with the interval-merging tasks left out, the one kind wh
   Gemma on these hardest tasks (47 against 23), and Gemma's score is higher (0.954 against 0.890). The colony passed
   the comparison because it used "I don't know" well and Gemma never used it at all.
 - Impossible questions. We also asked 180 trick questions that cannot be answered. Here Gemma, told it may say IDK, was
-  far better. It refused every impossible arithmetic, JSON and list task, 97% of the table tasks, 63% of the graph tasks
-  and 37% of the date tasks. The colony's rule refused 57% of arithmetic, 40% of table, 23% of list and 7% of JSON
-  tasks, and none of the graph or date ones. A plain grammar check refuses all of them, but only because it rejects
+  far better. It refused every impossible arithmetic, JSON and list task, 87% of the table tasks (26 of 30), 63% of the graph tasks
+  and 37% of the date tasks. The colony's rule refused 57% of arithmetic, 27% of table (8 of 30), 23% of list and 7% of
+  JSON tasks, and none of the graph or date ones. These count only real refusals. Answers cut off at the length limit
+  (3 of Gemma's and 4 of the colony's, all on table tasks) do not count as spotting an impossible question. A plain grammar check refuses all of them, but only because it rejects
   anything unusual. Spotting impossible questions is the next experiment.
 - A known checker quirk. On 200 of the hardest JSON tasks the colony scored 132 under the strict checker, but only 9
   answers were really wrong; the rest listed tags in a different order. Its confidence never flagged these.
