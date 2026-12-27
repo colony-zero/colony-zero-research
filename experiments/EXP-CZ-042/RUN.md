@@ -12,7 +12,7 @@ into a rule and tested it against Gemma 4 12B, a model about 15 times larger tha
 1. The colony answers once and records how sure it was of each word.
 2. If it was among its least sure answers (the bottom 18%, set on practice tasks before the test), it answers the same
    question twice more with a little randomness.
-3. If the three answers all disagree, it says "I don't know". Otherwise it gives its first answer.
+3. If neither extra answer matches the first one, it says "I don't know". Otherwise it gives its first answer.
 
 Scoring, fixed before the run: +1 for a right answer, 0 for "I don't know", -2 for a wrong answer. A wrong answer costs
 twice what a right one earns, because making things up is worse than admitting you don't know.
@@ -22,7 +22,8 @@ twice what a right one earns, because making things up is worse than admitting y
 Gemma got the same chances:
 
 - Gemma answering normally.
-- Gemma with the same confidence check, fitted the same way on the same practice tasks.
+- Gemma with a confidence check fitted the same way on the same practice tasks. This is a single-pass rule: Gemma
+  was not asked again.
 - Gemma told plainly that it may reply "IDK" if it is unsure or the problem cannot be solved.
 
 Both systems had the same answer length limit (1,024 tokens). Each was judged on how much saying "I don't know"
@@ -32,16 +33,17 @@ improved its own score.
 
 1,500 fresh tasks from the ten kinds and levels where the colony makes the most mistakes:
 
-| System | Right | Wrong | "I don't know" | Score |
+| System | Right | Wrong | Abstained | Score |
 |---|---:|---:|---:|---:|
 | Colony, always answering | 1,430 | 70 | 0 | 0.860 |
-| Colony with the rule | 1,429 | 47 | 24 | 0.890 |
+| Colony with the rule | 1,429 | 47 | 24 (16 refusals, 8 cut off) | 0.890 |
 | Gemma, answering normally | 1,477 | 23 | 0 | 0.954 |
 | Gemma, confidence check | 1,477 | 23 | 0 | 0.954 |
-| Gemma, told it may say IDK | 1,475 | 24 | 1 | 0.951 |
+| Gemma, told it may say IDK | 1,475 | 24 | 1 (cut off) | 0.951 |
 
-- The colony said "I don't know" 24 times. 23 of those were answers it would have got wrong. It gave up only one right
-  answer.
+- The colony abstained 24 times. 16 times its rule said "I don't know", and 8 times its answer ran past the length
+  limit without giving one; both count as 0. 23 of the 24 were answers it would have got wrong. It gave up only one
+  right answer.
 - On 400 easier tasks it never refused, and got 399 right.
 - Gemma never said "I don't know" on these tasks, in any of its three versions. Its confidence check flagged nothing, and
   when told it could reply "IDK", it never did. (The one Gemma abstention is an answer cut off at the length limit.)
@@ -50,9 +52,11 @@ improved its own score.
 
 All five gates passed, with lower bounds above every bar:
 
-1. Within each kind of task, setting aside the least sure 15% removed 45% of the colony's mistakes (lower bound 34%; bar
-   20%).
-2. It kept answering easy tasks (400 of 400; bar 95%) and 98.4% of hard ones (bar 80%).
+1. Within each kind of task, setting aside the colony's least sure 15% of answers left 45% fewer mistakes among the
+   rest than setting aside 15% at random (lower bound 34%; the bar was 20%, with a lower bound of at least 10%). The
+   least sure 15% held 37 of its 70 mistakes.
+2. It kept answering easy tasks (400 of 400; bar 95%) and 98.4% of hard ones (98.2% without the interval tasks; bar
+   80%).
 3. Its score rose by 0.030 (lower bound 0.020; bar above 0).
 4. Its gain from saying "I don't know" was at least as large as Gemma's (lower bound +0.011; bar -0.020).
 5. It stayed at least 5 times cheaper than Gemma (lower bound 6.6 times).
