@@ -33,7 +33,8 @@ examples were replayed exactly as before.
 
 - Refusal carried over to trick-question kinds the lessons never covered: 21 of 25 for missing keys and 21 of 25 for
   impossible two-part filters, on the check. In the main test it was 183 of 200 and 168 of 200.
-- Ordinary answers got better, not worse: 52 questions fixed and 20 broken, a gain of 2.1 points.
+- Ordinary answers got better, not worse: 52 questions fixed and 20 broken, a gain of 2.1 points. The lessons changed
+  in two ways at once (step-by-step sums and replayed old examples), so this run cannot say which change helped.
 - It passed two gates (refusal, and added value over the colony and the free rule) and failed two:
   - On solvable twins it fixed 12 and broke 14. That is a net loss of 2 in 400, but the gate needed proof that any
     loss is under 1 point, and 400 pairs cannot show that.
@@ -52,5 +53,6 @@ time under the limit.
 ## What this cannot tell you
 
 - Whether the 2-in-400 loss on solvable twins is real. The test was too small to say.
-- That the specialist understands tables in general. These are generated tables in a few fixed forms.
+- That the specialist understands tables in general. These are generated tables in a few fixed forms, and a check on
+  the raw numbers could partly tell the impossible tables from their twins.
 - Anything about the colony as a whole. Only the table route was tested.
