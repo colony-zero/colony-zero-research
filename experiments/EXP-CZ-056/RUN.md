@@ -1,7 +1,7 @@
 # EXP-CZ-056: season two, a child beats its parent
 
-Status: complete on 2027-01-01. Verdict: the child passed every gate. Whether it takes its parent's place is a separate decision. The
-live colony is unchanged until then.
+Status: complete on 2027-01-01. Verdict: the child passed every gate. Since 2027-01-02 it has its parent's place in the colony, by a
+separate decision (see below).
 
 In each season, the colony's member for table questions gets children. They are copies of it that we train a little further on new
 lessons. The best child then faces its parent on questions that nobody has seen. In season one the parent stayed. Since then
@@ -55,7 +55,20 @@ The season led itself through four parts in 22 hours and 15 minutes, without a s
 on old questions. That took six tries. The first five found faults in the rehearsal itself. The last check before the start then found one
 in the season's own program, which would have blocked every new question. Nothing had been spent at that point.
 
+## The child's place in the colony
+
+On 2027-01-02 we put the child in its parent's place for table questions. It is version 9 of our colony. Before that we checked four
+things:
+
+- Nothing else in the colony changes. All other members and rules are the same as in version 8.
+- On 14 public questions, version 8 gave the same answers before and after version 9 had run. So we can go back at any time.
+- On two impossible questions among them, version 9 said "I don't know". On the two solvable ones next to them it answered.
+- All 18,200 replies that each of the two gave in the final test come out the same when version 9 reads them.
+
+One thing had to change with it. Our older scoring programs count "I don't know" as a wrong number, because the parent never said
+it. Version 9 fixes how such a reply is read.
+
 ## What comes next
 
-First the decision about the child's place in the colony. After that, a new test of asking until two answers agree, and members
-with different strengths that can work together.
+A new test of asking until two answers agree. Then members with different strengths that can work together. Season three needs a
+stricter choice of children first.
